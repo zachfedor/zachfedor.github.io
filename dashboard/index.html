@@ -11,9 +11,12 @@
       /* Dark palette for a TV: easy on the eyes and on OLED panels */
       :root {
         color-scheme: dark;
-        --bg: #111;
-        --tile: #222;
-        --fg: #eee;
+        --bg: #0f0a1a;
+        --bg-glow: #2a1650;
+        --tile: #0000001f;
+        --tile-edge: #3b2a63;
+        --fg: #e9e2ff;
+        --accent: #a78bfa;
       }
 
       *, *:after, *:before { box-sizing: border-box; }
@@ -26,6 +29,7 @@
         place-items: center;
         padding: 4vmin;
         background: var(--bg);
+        background: radial-gradient(ellipse at 50% 0%, var(--bg-glow), var(--bg) 70%) fixed;
         color: var(--fg);
         font: 600 clamp(1.25rem, 2.5vw, 2.5rem)/1.2 system-ui, sans-serif;
       }
@@ -44,21 +48,34 @@
 
       /* The whole tile is the link, so it's a big target */
       .tiles a {
-        display: grid;
-        place-items: center;
-        aspect-ratio: 16 / 9;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75em;
+        aspect-ratio: 4 / 3;
         border-radius: 1rem;
         background: var(--tile);
+        border: 1px solid var(--tile-edge);
         color: inherit;
         text-decoration: none;
         transition: transform 120ms, background 120ms, color 120ms;
       }
 
+      .tiles a[style*="--icon"]::before {
+        content: "";
+        width: var(--icon-width, 28%);
+        aspect-ratio: var(--icon-ratio, 1);
+        background: currentColor;
+        mask: var(--icon) center / contain no-repeat;
+      }
+
       .tiles a:hover,
       .tiles a:focus-visible {
         outline: none;
-        background: var(--fg);
+        background: var(--accent);
         color: var(--bg);
+        box-shadow: 0 0 2.5rem -0.5rem var(--accent);
         transform: scale(1.05);
       }
 
@@ -71,35 +88,48 @@
     <main>
       <ul class="tiles">
         <li>
-          <a autofocus href="https://www.youtube.com">YouTube</a>
+          <a autofocus href="https://www.youtube.com" style="--icon: url(/dashboard/icons/youtube.svg)">YouTube</a>
         </li>
         <li>
-          <a href="https://www.netflix.com">Netflix</a>
+          <a href="https://www.netflix.com" style="--icon: url(/dashboard/icons/netflix.svg)">Netflix</a>
         </li>
         <li>
-          <a href="https://www.hbo.com">HBO</a>
+          <a href="https://www.hbo.com" style="--icon: url(/dashboard/icons/hbo.svg)">HBO</a>
         </li>
         <li>
-          <a href="https://www.primevideo.com">Prime Video</a>
+          <a href="https://www.primevideo.com" style="--icon: url(/dashboard/icons/prime.svg)">Prime Video</a>
         </li>
         <li>
-          <a href="https://www.twitch.tv">Twitch</a>
+          <a href="https://www.twitch.tv" style="--icon: url(/dashboard/icons/twitch.svg)">Twitch</a>
         </li>
         <li>
-          <a href="https://http://192.168.1.4:8096/web/#/home">Jellyfin</a>
+          <a href="https://192.168.1.4:8096/web/#/home" style="--icon: url(/dashboard/icons/jellyfin.svg)">Jellyfin</a>
         </li>
         <li>
-          <a href="https://totalsportek24.is/soccer/">Sports</a>
+          <a href="https://totalsportek24.is/soccer/" style="--icon: url(/dashboard/icons/sports.svg)">Sports</a>
         </li>
         <li>
-          <a href="https://www.reddit.com/r/Piracy/wiki/megathread/movies_and_tv/">Sailing</a>
+          <a href="https://www.reddit.com/r/Piracy/wiki/megathread/movies_and_tv/" style="--icon: url(/dashboard/icons/piratebay.svg)">Sailing</a>
         </li>
+        <li>
+          <a href="https://open.spotify.com" style="--icon: url(/dashboard/icons/spotify.svg)">Spotify</a>
+        </li>
+        <li>
+          <a href="https://radio.garden" style="--icon: url(/dashboard/icons/radio.svg)">Radio Garden</a>
+        </li>
+        <li>
+          <a href="https://lofi.radio" style="--icon: url(/dashboard/icons/lofi.svg)">Lofi Radio</a>
+        </li>
+        <li>
+          <a href="https://pluto.tv" style="--icon: url(/dashboard/icons/plutotv.svg)">Pluto TV</a>
+        </li>
+
         <!--
         <li>
-          <a href="https://tv.apple.com">Apple TV</a>
+          <a href="https://tv.apple.com" style="--icon: url(/dashboard/icons/appletv.svg)">Apple TV</a>
         </li>
         <li>
-          <a href="https://www.disneyplus.com">Disney+</a>
+          <a href="https://www.disneyplus.com" style="--icon: url(/dashboard/icons/disney.svg)">Disney+</a>
         </li>
         -->
       </ul>
